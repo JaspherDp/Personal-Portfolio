@@ -1,0 +1,6 @@
+Tool: built-in image_gen (imagegen skill)
+Source: profile.png
+Output: profile-gray.png
+
+Final prompt:
+Use case: precise-object-edit, identity-preserve. Edit target: the provided square head-and-shoulders professional portrait. Change ONLY the white background behind the person to a clean, uniform neutral charcoal gray, hex #383B3F. Preserve the exact same person and identity: face, expression, facial features, skin texture, hair details including fine strands, clothing, tie, shirt, pose, proportions, lighting, and square composition. Do not retouch, beautify, stylize, redraw, change the face, add text, crop or reposition. Keep clean natural edges around the hair, ears and suit. Output a square opaque PNG for a portfolio portrait, maintaining the original image's detail. This is background replacement only.

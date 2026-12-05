@@ -5,29 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="circlelogo.png?v=2" type="image/png" sizes="32x32">
   <title>My Personal Portfolio</title>
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+  <script>
+    document.documentElement.classList.add('is-loading');
+    window.portfolioLoaderStarted = performance.now();
+    window.portfolioLoaderFallback = setTimeout(() => {
+      document.documentElement.classList.remove('is-loading');
+      document.body?.classList.add('is-ready');
+    }, 5000);
+  </script>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&amp;family=Share+Tech+Mono&amp;display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="sections.css">
+  <link rel="stylesheet" href="project-gallery.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
 </head>
 
 <body>
-<!-- Preloader -->
-<div id="preloader">
-  <div class="welcome-text">Welcome to JOHN JASPHER'S PORTFOLIO!!</div>
-  <div class="loader-wrapper">
-    <span class="loader-letter">L</span>
-    <span class="loader-letter">o</span>
-    <span class="loader-letter">a</span>
-    <span class="loader-letter">d</span>
-    <span class="loader-letter">i</span>
-    <span class="loader-letter">n</span>
-    <span class="loader-letter">g</span>
-    <div class="loader"></div>
+<!-- A brief introduction while the first view loads. -->
+<div id="preloader" role="status" aria-live="polite" aria-label="Loading portfolio">
+  <div class="preloader-content">
+    <div class="preloader-identity" aria-hidden="true">
+      <div class="preloader-mark">
+        <img src="circlelogo.png" width="128" height="128" alt="" class="preloader-logo" fetchpriority="high">
+        <svg class="preloader-logo-trace" viewBox="0 0 128 128" focusable="false"><circle cx="64" cy="64" r="62.5" pathLength="100"></circle></svg>
+      </div>
+      <p class="preloader-name">John Jaspher <span>Dela Pacion</span></p>
+    </div>
+    <p class="preloader-caption" data-loading-status>Loading portfolio</p>
   </div>
 </div>
+<noscript><style>#home :is(.profile-picture, .hero-greeting, .hero-role, .hero-description, .hero-actions, .hero-meta, .hero-socials) { animation: none !important; opacity: 1 !important; }</style></noscript>
 
-<nav>
+<nav id="site-nav" class="is-at-top" aria-label="Main navigation">
   <div class="logo-container">
     <a href="#home">
       <img src="circlelogo.png" alt="RCircle Logo" class="logo-circle">
@@ -39,13 +48,14 @@
   <ul id="nav-links">
     <li><a href="#home">Home</a></li>
     <li><a href="#about">About</a></li>
-    <li><a href="#portfolio">Portfolio</a></li>
     <li><a href="#skills">Skills</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#credentials">Credentials</a></li>
     <li><a href="#contact" class="contact-btn">Contact Me</a></li>
     <!-- Dark mode / light mode toggle in nav -->
     <li>
       <label class="switch">
-      <input id="input" type="checkbox" checked />
+      <input id="input" type="checkbox" aria-label="Dark mode" checked />
         <div class="slider round">
           <div class="sun-moon">
             <svg id="moon-dot-1" class="moon-dot" viewBox="0 0 100 100">
@@ -115,7 +125,7 @@
 
   <!-- HAMBURGER MENU -->
   <label class="hamburger">
-    <input type="checkbox" id="menu-toggle" />
+    <input type="checkbox" id="menu-toggle" aria-label="Toggle navigation menu" aria-controls="sidebar" aria-expanded="false" />
     <svg viewBox="0 0 32 32">
       <path
         class="line line-top-bottom"
@@ -130,15 +140,16 @@
     <ul>
       <li><a href="#home">Home</a></li>
       <li><a href="#about">About</a></li>
-      <li><a href="#portfolio">Portfolio</a></li>
       <li><a href="#skills">Skills</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#credentials">Credentials</a></li>
       <li><a href="#contact" class="contact-btn">Contact Me</a></li>
       <!-- Dark mode / light mode toggle in sidebar -->
       <li>
         <div class="dark-mode-toggle">
           <span class="dark-mode-text">Dark Mode</span>
           <label class="switch">
-            <input id="sidebar-dark-toggle" type="checkbox" checked />
+            <input id="sidebar-dark-toggle" type="checkbox" aria-label="Dark mode" checked />
             <div class="slider round">
               <div class="sun-moon">
                 <svg id="moon-dot-1" class="moon-dot" viewBox="0 0 100 100">
@@ -205,98 +216,149 @@
 </nav>
 
 <!-- HOME SECTION -->
-<section id="home" class="section">
+<section id="home" class="section" aria-labelledby="hero-title">
+  <div class="hero-ambience" aria-hidden="true">
+    <span class="ambient-symbol ambient-brackets">&lt;/&gt;</span>
+    <span class="ambient-symbol ambient-plus">+</span>
+    <span class="ambient-dot dot-one"></span>
+    <span class="ambient-dot dot-two"></span>
+    <span class="ambient-dot dot-three"></span>
+  </div>
   <div class="intro">
-    <div class="intro-image">
-    <img src="profile.png" alt="Profile Picture" class="profile-picture">
-    </div>
+    <figure class="hero-portrait">
+      <button type="button" class="intro-image" aria-label="Animate John Jaspher's portrait glow" title="Move over the circle or tap to animate the glow">
+        <img src="profile-gray.png" alt="John Jaspher Dela Pacion" class="profile-picture" width="1254" height="1254" fetchpriority="high" draggable="false">
+        <span class="portrait-interaction" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="portrait-follow-ring" cx="50" cy="50" r="49" pathLength="100"/><circle class="portrait-pulse-ring" cx="50" cy="50" r="49"/></svg></span>
+      </button>
+      <div class="portrait-float float-code" aria-hidden="true">
+        <span class="float-icon"><i class="fas fa-code"></i></span>
+        <strong>Front-end development</strong>
+      </div>
+      <div class="portrait-float float-design" aria-hidden="true">
+        <span class="float-icon"><i class="fas fa-pen-nib"></i></span>
+        <strong>UI / UX design</strong>
+      </div>
+    </figure>
     <div class="intro-text">
-    <h1 class="typing-line">
-    <span>Hello</span> <span>I'm</span> 
-    <span class="name">John</span> <span class="name">Jaspher</span>
-    </h1>
-    <h1 class="lastname">
-    <span>Dela</span> <span>Pacion</span>
-    </h1>
-    <p>Front-End Developer | UI / UX Designer</p>
-    <p style="font-style: italic;">"Building modern, user-focused web experiences."</p>
-    <a href="#portfolio" class="download-cv">View My Work</a>
-    <a href="#contact" class="download-cv">Contact Me</a>
-
-    <!-- Download Resume Button -->
-    <a class="download-cv" href="johnjaspher_resume.pdf" id="download-resume">
-      Download Resume <i class="fas fa-download"></i>
-    </a>
-
-    <!-- Resume Modal -->
-    <div id="resume-modal" class="modal hidden">
-      <div class="modal-content">
-        <button id="close-modal" class="close-btn">×</button>
-        <h2>John Jaspher's Resume</h2>
-        <iframe id="resume-preview" src="johnjaspher_resume.pdf" frameborder="0"></iframe>
-        <a id="confirm-download" href="johnjaspher_resume.pdf" download="JohnJaspher_Resume.pdf" class="download-btn">
-          Download PDF <i class="fas fa-download"></i>
+      <p class="hero-greeting">Hello, I'm</p>
+      <h1 id="hero-title" aria-label="John Jaspher Dela Pacion">
+        <span class="typing-line" aria-hidden="true"><span class="name">John</span> <span class="name">Jaspher</span></span>
+        <span class="lastname" aria-hidden="true"><span>Dela</span> <span>Pacion</span></span>
+      </h1>
+      <p class="hero-role">Front-End Developer <span aria-hidden="true">/</span> UI/UX Designer</p>
+      <p class="hero-description">I build modern, user-focused web experiences through thoughtful design and clean code.</p>
+      <div class="hero-actions">
+        <a href="#portfolio" class="download-cv hero-primary">View My Work <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+        <a href="#contact" class="download-cv hero-secondary">Let's Talk <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5a9 9 0 0 1-.9-4A8.5 8.5 0 0 1 12.5 3H13a8.5 8.5 0 0 1 8 8v.5Z"/></svg></a>
+        <a class="hero-resume" href="johnjaspher_resume.pdf" id="download-resume" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8l-5-5Zm0 0v5h5M8 12h8M8 16h6"/></svg>
+          View Resume
+        </a>
+      </div>
+      <div class="hero-meta">
+    <div class="hero-location">
+      <div class="detail-value"><i class="fas fa-map-marker-alt" aria-hidden="true"></i><span>Camarines Norte, Philippines</span></div>
+    </div>
+    <div class="hero-stack">
+      <div class="stack-icons" aria-label="HTML, CSS and JavaScript">
+        <span><i class="fab fa-html5" aria-hidden="true"></i> HTML</span>
+        <span><i class="fab fa-css3-alt" aria-hidden="true"></i> CSS</span>
+        <span><i class="fab fa-js-square" aria-hidden="true"></i> JS</span>
+      </div>
+    </div>
+      </div>
+    <div class="hero-socials">
+      <span class="social-label">Find me on</span>
+      <div class="socialicons" role="group" aria-label="Social profiles">
+        <a href="https://www.linkedin.com/in/jjaspher-dp" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)" data-tooltip="LinkedIn">
+            <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+        </a>
+        <a href="https://www.facebook.com/jjaspherdp?mibextid=ZbWKwL" target="_blank" rel="noopener noreferrer" aria-label="Facebook (opens in a new tab)" data-tooltip="Facebook">
+            <i class="fab fa-facebook-f" aria-hidden="true"></i>
+        </a>
+        <a href="https://youtube.com/@rozonee?si=YHIzEKKSFkODoGzB" target="_blank" rel="noopener noreferrer" aria-label="YouTube (opens in a new tab)" data-tooltip="YouTube">
+            <i class="fab fa-youtube" aria-hidden="true"></i>
+        </a>
+        <a href="https://t.me/Jjaspher" target="_blank" rel="noopener noreferrer" aria-label="Telegram (opens in a new tab)" data-tooltip="Telegram">
+            <i class="fab fa-telegram-plane" aria-hidden="true"></i>
+        </a>
+        <a href="https://www.instagram.com/jjaspher_dp/profilecard/?igsh=MTB0MWd2eXpwMjk2MQ==" target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)" data-tooltip="Instagram">
+            <i class="fab fa-instagram" aria-hidden="true"></i>
+        </a>
+        <a href="https://www.tiktok.com/@jjaspherdp?_t=8s9qGRbRbgl&_r=1" target="_blank" rel="noopener noreferrer" aria-label="TikTok (opens in a new tab)" data-tooltip="TikTok">
+            <i class="fab fa-tiktok" aria-hidden="true"></i>
         </a>
       </div>
     </div>
-    <div class="socialicons">
-        <a href="https://www.facebook.com/jjaspherdp?mibextid=ZbWKwL" target="_blank">
-            <img src="facebooklogo.png" alt="Facebook" class="facebook">
-        </a>
-        <a href="https://youtube.com/@rozonee?si=YHIzEKKSFkODoGzB" target="_blank">
-            <img src="youtubelogo.png" alt="YouTube" class="youtube">
-        </a>
-        <a href="www.linkedin.com/in/jjaspher-dp" target="_blank">
-            <img src="linkedinlogo.png" alt="Linkedin" class="linkedin">
-        </a>
-        <a href="t.me/Jjaspher" target="_blank">
-            <img src="telegramlogo.png" alt="Telegram" class="telegram">
-        </a>
-        <a href="https://www.instagram.com/jjaspher_dp/profilecard/?igsh=MTB0MWd2eXpwMjk2MQ==" target="_blank">
-            <img src="instagramlogo.png" alt="Instagram" class="instagram">
-        </a>
-        <a href="https://www.tiktok.com/@jjaspherdp?_t=8s9qGRbRbgl&_r=1" target="_blank">
-            <img src="tiktoklogo.png" alt="TikTok" class="tiktok">
-        </a>
-      </div>
     </div>
   </div>
+  <a class="hero-scroll" href="#about"><span class="scroll-line" aria-hidden="true"></span> Explore more <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-5-5 5 5 5-5"/></svg></a>
 </section>
 
-<!-- ABOUT SECTION -->
-<section id="about" class="whoamigradient-background">
-  <h2 id="about-title"><span class="white-text">About</span> <span class="cyan-text">ME</span></h2>
+<!-- Resume preview lives in the top layer, above the fixed navigation. -->
+<dialog id="resume-modal" aria-labelledby="resume-title" aria-describedby="resume-subtitle">
+  <div class="resume-dialog">
+    <header class="resume-header">
+      <span class="resume-document-icon" aria-hidden="true"><i class="far fa-file-pdf"></i></span>
+      <div class="resume-heading">
+        <h2 id="resume-title">My Resume</h2>
+        <p id="resume-subtitle">John Jaspher Dela Pacion <span>&middot; Front-End Developer &amp; UI/UX Designer</span></p>
+      </div>
+      <a class="resume-open" href="johnjaspher_resume.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open resume PDF in a new tab"><span>Open PDF</span><i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+      <button id="close-modal" type="button" aria-label="Close resume preview" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </header>
+    <div class="resume-viewer">
+      <iframe id="resume-preview" data-src="johnjaspher_resume.pdf#view=Fit&toolbar=0&navpanes=0" title="John Jaspher's resume PDF"></iframe>
+    </div>
+    <footer class="resume-footer">
+      <span class="resume-file"><i class="far fa-file-alt" aria-hidden="true"></i> JohnJaspher_Resume.pdf <span>PDF</span></span>
+      <div class="resume-fit-controls" role="group" aria-label="PDF zoom">
+        <button type="button" data-pdf-view="Fit" aria-pressed="true">Fit page</button>
+        <button type="button" data-pdf-view="FitH" aria-pressed="false">Fit width</button>
+      </div>
+      <a id="confirm-download" href="johnjaspher_resume.pdf" download="JohnJaspher_Resume.pdf"><i class="fas fa-arrow-down" aria-hidden="true"></i> Download Resume</a>
+    </footer>
+  </div>
+</dialog>
 
-      <div class="whoami-section">
+<!-- ABOUT SECTION -->
+<section id="about" class="whoamigradient-background" aria-labelledby="about-title">
+  <header class="section-heading about-heading">
+    <div class="section-heading-copy"><h2 id="about-title">About <span>Me</span></h2><p>A little about the person behind the work.</p></div>
+    <div class="section-shortcuts" role="navigation" aria-label="Explore the About section">
+      <a href="#about-story"><span class="section-shortcut-icon"><i class="far fa-user" aria-hidden="true"></i></span><span><strong>My story</strong><small>Design, code &amp; community</small></span><i class="fas fa-arrow-down" aria-hidden="true"></i></a>
+      <a href="#education"><span class="section-shortcut-icon"><i class="fas fa-graduation-cap" aria-hidden="true"></i></span><span><strong>My education</strong><small>The path so far</small></span><i class="fas fa-arrow-down" aria-hidden="true"></i></a>
+    </div>
+  </header>
+
+      <div id="about-story" class="whoami-section" tabindex="-1">
         <div class="photo-grid">
-          <div class="photo"><img src="img1.jpg" alt=""></div>
-          <div class="photo"><img src="img2.jpg" alt=""></div>
-          <div class="photo"><img src="img3.jpg" alt=""></div>
-          <div class="photo"><img src="img4.jpg" alt=""></div>
-          <div class="photo"><img src="img5.jpg" alt=""></div>
-          <div class="photo"><img src="img6.jpg" alt=""></div>
-          <div class="photo"><img src="img7.jpg" alt=""></div>
-          <div class="photo"><img src="img8.jpg" alt=""></div>
-          <div class="photo"><img src="img9.jpg" alt=""></div>
+          <button type="button" class="photo" aria-label="Highlight photo 1" aria-pressed="false"><img src="img1.jpg" alt="Portrait wearing a student organization lanyard" loading="lazy"></button>
+          <button type="button" class="photo" aria-label="Highlight photo 2" aria-pressed="false"><img src="img2.jpg" alt="Holding a certificate at a student event" loading="lazy"></button>
+          <button type="button" class="photo" aria-label="Highlight photo 3" aria-pressed="false"><img src="img3.jpg" alt="A candid moment at a student event" loading="lazy"></button>
+          <button type="button" class="photo" aria-label="Highlight photo 4" aria-pressed="false"><img src="img4.jpg" alt="Working alongside other students" loading="lazy"></button>
+          <button type="button" class="photo" aria-label="Highlight photo 5" aria-pressed="false"><img src="img5.jpg" alt="Standing in front of a floral display" loading="lazy"></button>
+          <button type="button" class="photo" aria-label="Highlight photo 6" aria-pressed="false"><img src="img6.jpg" alt="Presenting at a student organization event" loading="lazy"></button>
+          <button type="button" class="photo" aria-label="Highlight photo 7" aria-pressed="false"><img src="img7.jpg" alt="Formal student portrait" loading="lazy"></button>
+          <button type="button" class="photo" aria-label="Highlight photo 8" aria-pressed="false"><img src="img8.jpg" alt="Holding a laptop displaying code" loading="lazy"></button>
+          <button type="button" class="photo" aria-label="Highlight photo 9" aria-pressed="false"><img src="img9.jpg" alt="Collaborating with students at a table" loading="lazy"></button>
         </div>
 
       <div class="whoami-text">
-        <h1>Who Am I?</h1>
+        <h3>Creativity meets problem-solving.</h3>
         <p>
-          I’m a 19-year-old student from Vinzons, Camarines Norte, currently taking up a Bachelor of Science in Information Systems (BSIS) at Camarines Norte State College. 
-          As a programmer, designer, and student leader of the PRAXIS organization, I strive to merge creativity and logic to create purposeful digital experiences.
+          I’m a 20-year-old, fourth-year Bachelor of Science in Information Systems (BSIS) student at the University of Camarines Norte, from Vinzons, Camarines Norte. I gained data analytics experience at Agrobuild Institute of Technology, Inc., co-developed iTour Mercedes, and presented our team’s research at ICITE 2026 in Bangkok, Thailand.
         </p>
 
         <p>
-          I enjoy developing websites and crafting user-centered interfaces that are both functional and visually engaging. 
-          I also have a passion for designing shirts, UI/UX layouts, and other creative works that showcase my eye for detail and style. 
-          As an aspiring developer, I aim to build solutions that don’t just work — they inspire and connect people through meaningful design.
+          As a Civil Service Professional passer, consistent Dean’s Lister, and aspiring developer and designer, I value academic excellence, creativity, and continuous learning. I enjoy developing websites, crafting user-centered interfaces, and exploring creative design projects, aiming to build innovative solutions that inspire, connect people, and make a meaningful difference.
         </p>
+        <div class="about-next-steps" role="group" aria-label="Explore my work and credentials"><a href="#portfolio">Selected projects <i class="fas fa-arrow-up" aria-hidden="true"></i></a><a href="#credentials">My credentials <i class="fas fa-arrow-up" aria-hidden="true"></i></a></div>
       </div>
 
-      <br><br>
-
-      <h2>Education</h2>
+      </div>
+      <div id="education" class="education-section" tabindex="-1">
+      <h3 class="subsection-title"><i class="fas fa-graduation-cap" aria-hidden="true"></i> My education</h3>
       <div class="timeline-container">
       <div class="line">
         <div class="glow"></div>
@@ -305,7 +367,7 @@
       <!-- College -->
       <div class="timeline-item">
         <h4>College</h4>
-        <div class="school-info">Camarines Norte State College, BSIS, 2023 - Present</div>
+        <div class="school-info">University of Camarines Norte, BSIS, 2023 - Present</div>
         <p class="school-desc">
           I am currently pursuing a Bachelor of Science in Information Systems (BSIS). This program is helping me develop practical tech skills and critical thinking. Studying here shapes me into a competent, tech-savvy professional.
         </p>
@@ -347,13 +409,20 @@
         </p>
       </div>
     </div>
+    </div>
 </section>
 
 <!-- SKILLS SECTION -->
-<section id="skills" class="skills-section">
-  <h2 id="skills-title"><span class="white-text">My</span> <span class="cyan-text">Skills</span></h2>
+<section id="skills" class="skills-section" aria-labelledby="skills-title">
+  <header class="section-heading section-heading-with-controls">
+    <div class="section-heading-copy"><h2 id="skills-title">My <span>Skills</span></h2><p>Design and development, from the first idea to the final detail.</p></div>
+    <div class="section-shortcuts" role="navigation" aria-label="Explore skills">
+      <a href="#skills-services"><span class="section-shortcut-icon"><i class="fas fa-pencil-ruler" aria-hidden="true"></i></span><span><strong>What I offer</strong><small>Design &amp; development</small></span><i class="fas fa-arrow-down" aria-hidden="true"></i></a>
+      <a href="#tools-technologies"><span class="section-shortcut-icon"><i class="fas fa-code" aria-hidden="true"></i></span><span><strong>Tools I use</strong><small>What I build with</small></span><i class="fas fa-arrow-down" aria-hidden="true"></i></a>
+    </div>
+  </header>
 
-  <div class="services-container">
+  <div id="skills-services" class="services-container" tabindex="-1">
     <div class="servicescard">
       <div class="icon"><i class="fas fa-pencil-ruler"></i></div>
       <h3>UI/UX Design</h3>
@@ -398,7 +467,7 @@
   </div>
 
 
-  <h2 class="skills-subtitle">Tools & <span class="highlight">Technologies</span></h2>
+  <h2 id="tools-technologies" class="skills-subtitle" tabindex="-1">Tools & <span class="highlight">Technologies</span></h2>
 
   <div class="skills-table">
     <div class="skill-card"><i class="fab fa-html5"></i><h3>HTML</h3></div>
@@ -414,261 +483,322 @@
       <h3>VS Code</h3>
     </div>
   </div>
-  <br><br><br>
 
 </section>
 
 <!-- PORTFOLIO SECTION -->
-<section id="portfolio">
-  <br>
-  <h2>Portfolio / <span class="highlight">Projects</span></h2>
-  <div class="portfolio-container">
+<section id="portfolio" aria-labelledby="portfolio-title">
+  <header class="section-heading section-heading-with-controls">
+    <div class="section-heading-copy"><h2 id="portfolio-title">Selected <span>Projects</span></h2><p>A closer look at what I've been building.</p></div>
+    <div class="section-controls">
+      <div class="section-control-caption"><span class="section-control-label">EXPLORE BY FORMAT</span><span id="project-filter-status" role="status" aria-live="polite">4 projects</span></div>
+      <div class="project-filters" role="group" aria-label="Filter projects by format">
+        <button type="button" data-project-filter="all" aria-pressed="true" aria-controls="project-grid">All projects <span data-project-count="all">4</span></button>
+        <button type="button" data-project-filter="web" aria-pressed="false" aria-controls="project-grid"><i class="fas fa-desktop" aria-hidden="true"></i> Websites <span data-project-count="web">3</span></button>
+        <button type="button" data-project-filter="mobile" aria-pressed="false" aria-controls="project-grid"><i class="fas fa-mobile-alt" aria-hidden="true"></i> Mobile <span data-project-count="mobile">1</span></button>
+      </div>
+    </div>
+  </header>
+  <div id="project-grid" class="portfolio-container">
 
     <!-- Project 1: iTour Mercedes -->
-    <div class="portfolio-item" data-project="project1">
-      <img src="itourmercedes.png" alt="Project 1" class="portfolio-image">
+    <div class="portfolio-item" data-project="project1" data-project-format="web">
+      <div class="project-image-wrap project-cover cover-tourism">
+        <div class="cover-caption"><span>01 / EXPLORE &amp; DISCOVER</span><i class="fas fa-compass" aria-hidden="true"></i></div>
+        <div class="browser-preview"><div class="browser-toolbar" aria-hidden="true"><span class="window-dots">•••</span><span>iTour Mercedes</span><i class="fas fa-lock"></i></div><img src="assets/projects/itour-mercedes/home.png" alt="iTour Mercedes homepage with island adventure search and featured destinations" class="portfolio-image" loading="lazy" width="1518" height="725"></div>
+        <span class="cover-platform">WEB EXPERIENCE</span>
+      </div>
       <div class="portfolio-description">
+        <span class="project-type">Tourism / Web development</span>
         <h3>iTour Mercedes</h3>
         <p>A website showcasing Mercedes' tourist destinations, allowing users to explore attractions and handle bookings and inquiries seamlessly.</p>
-        <a href="#" class="viewmore-btn"><span>View More</span></a>
+        <div class="project-card-actions"><a href="#project1" class="viewmore-btn" aria-label="View iTour Mercedes project"><span>Explore project</span><i class="fas fa-arrow-up" aria-hidden="true"></i></a><a href="https://itourmercedes.com" class="project-website-link" target="_blank" rel="noopener noreferrer" aria-label="Visit iTour Mercedes website in a new tab">Visit website <i class="fas fa-external-link-alt" aria-hidden="true"></i></a></div>
       </div>
     </div>
 
     <!-- Project 2: M & V Library -->
-    <div class="portfolio-item" data-project="project2">
-      <img src="mvlib.png" alt="Project 2" class="portfolio-image">
+    <div class="portfolio-item" data-project="project2" data-project-format="mobile">
+      <div class="project-image-wrap project-cover cover-media">
+        <div class="cover-caption"><span>02 / PLAY. ORGANIZE. REPEAT.</span><i class="fas fa-headphones" aria-hidden="true"></i></div>
+        <div class="phone-scene"><div class="media-cover-copy" aria-hidden="true"><span class="media-mark"><i class="fas fa-play"></i></span><strong>Your media.<br>Your space.</strong><span>M &amp; V LIBRARY</span></div><div class="phone-preview phone-back"><img src="Project2img5.png" alt="M and V Library music player screen" loading="lazy"></div><div class="phone-preview phone-front"><img src="Project2img2.png" alt="M and V Library collection screen" class="portfolio-image" loading="lazy"></div></div>
+        <span class="cover-platform">MOBILE APPLICATION</span>
+      </div>
       <div class="portfolio-description">
+        <span class="project-type">Media / Mobile application</span>
         <h3>M & V Library</h3>
         <p>Mobile application designed to enhance how users enjoy and organize their media. This app serves as both a player and a digital library, allowing users to seamlessly play music and videos while also providing an intuitive interface to categorize and display their media collection.</p>
-        <a href="#" class="viewmore-btn"><span>View More</span></a>
+        <a href="#project2" class="viewmore-btn" aria-label="View M and V Library project"><span>Explore project</span><i class="fas fa-arrow-up" aria-hidden="true"></i></a>
       </div>
     </div>
 
     <!-- Project 3: Healthier You Website -->
-    <div class="portfolio-item" data-project="project3">
-      <img src="healthweb.png" alt="Project 3" class="portfolio-image">
+    <div class="portfolio-item" data-project="project3" data-project-format="web">
+      <div class="project-image-wrap project-cover cover-health">
+        <div class="cover-caption"><span>03 / DESIGNED FOR WELLNESS</span><i class="fas fa-leaf" aria-hidden="true"></i></div>
+        <div class="browser-preview"><div class="browser-toolbar" aria-hidden="true"><span class="window-dots">•••</span><span>Healthier You</span><i class="fas fa-lock"></i></div><img src="Project3img1.png" alt="Healthier You homepage with fresh produce and nutrition services" class="portfolio-image" loading="lazy" width="1920" height="1080"></div>
+        <span class="cover-platform">WEB EXPERIENCE</span>
+      </div>
       <div class="portfolio-description">
+        <span class="project-type">Wellness / Web development</span>
         <h3>Healthier You Website</h3>
         <p>A professional website designed to simplify booking services with a registered nutritionist-dietitian. Users can explore offered programs, view credentials, and schedule appointments with ease, promoting a healthier lifestyle.</p>
-        <a href="#" class="viewmore-btn"><span>View More</span></a>
+        <a href="#project3" class="viewmore-btn" aria-label="View Healthier You project"><span>Explore project</span><i class="fas fa-arrow-up" aria-hidden="true"></i></a>
       </div>
     </div>
 
     <!-- Project 4: Miekoys Pizza Website -->
-    <div class="portfolio-item" data-project="project4">
-      <img src="miekoys.png" alt="Project 4" class="portfolio-image">
+    <div class="portfolio-item" data-project="project4" data-project-format="web">
+      <div class="project-image-wrap project-cover cover-pizza">
+        <div class="cover-caption"><span>04 / A SLICE OF SOMETHING GOOD</span><i class="fas fa-pizza-slice" aria-hidden="true"></i></div>
+        <div class="browser-preview"><div class="browser-toolbar" aria-hidden="true"><span class="window-dots">•••</span><span>Miekoy's Pizza</span><i class="fas fa-lock"></i></div><img src="Project4img1.png" alt="Miekoys Pizza homepage featuring the restaurant branding" class="portfolio-image" loading="lazy" width="1919" height="1078"></div>
+        <span class="cover-platform">WEB EXPERIENCE</span>
+      </div>
       <div class="portfolio-description">
+        <span class="project-type">Food &amp; beverage / Web development</span>
         <h3>Miekoys Pizza Website</h3>
         <p>A sleek and user-friendly website that showcases a variety of pizza menus with detailed descriptions and mouthwatering images. It also provides essential store information, including locations, hours, and contact details, ensuring a seamless customer experience.</p>
-        <a href="#" class="viewmore-btn"><span>View More</span></a>
+        <a href="#project4" class="viewmore-btn" aria-label="View Miekoys Pizza project"><span>Explore project</span><i class="fas fa-arrow-up" aria-hidden="true"></i></a>
       </div>
     </div>
   </div>
-  <br><br><br>\
 </section>
 
-<!-- INDIVIDUAL PROJECT SECTIONS (HIDDEN INITIALLY) -->
+<!-- Project showcases: one focused screen with interactive 3D previews. -->
 
-<!-- Project 1 -->
-<section id="project1" class="project-details hidden">
-  <button class="back-btn">← Back</button>
-  <h2>Project 1: iTour Mercedes</h2>
-  <p>Showcase Mercedes’ top tourist destinations with interactive features.</p>
-  <div class="image-rotation horizontal">
-    <div class="carousel">
-      <img src="Project1img1.png" alt="Mercedes Image 1">
-      <img src="Project1img2.png" alt="Mercedes Image 2">
-      <img src="Project1img3.png" alt="Mercedes Image 3">
-      <img src="Project1img4.png" alt="Mercedes Image 4">
-      <img src="Project1img5.png" alt="Mercedes Image 5">
-      <img src="Project1img6.png" alt="Mercedes Image 6">
-      <img src="Project1img7.png" alt="Mercedes Image 7">
+<section id="project1" class="project-details project-showcase hidden" style="--gallery-image-ratio: 1518 / 725" aria-labelledby="project1-title">
+  <div class="project-shell">
+    <div class="project-topline">
+      <button type="button" class="back-btn"><i class="fas fa-arrow-left" aria-hidden="true"></i> All projects</button>
+      <span class="project-index">SELECTED WORK / 01</span>
+      <button type="button" class="project-next" data-next-project="project2">Next project <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+    </div>
+    <header class="project-header">
+      <div><span class="project-eyebrow">Tourism / Website</span><h2 id="project1-title" tabindex="-1">iTour Mercedes</h2></div>
+      <div class="project-summary"><p>A tourism website for discovering Mercedes, exploring island destinations, and planning tours and resort stays.</p><a href="https://itourmercedes.com" class="project-live-link" target="_blank" rel="noopener noreferrer" aria-label="Visit itourmercedes.com in a new tab"><i class="fas fa-globe" aria-hidden="true"></i> itourmercedes.com <i class="fas fa-external-link-alt" aria-hidden="true"></i></a></div>
+    </header>
+    <div class="project-gallery" aria-label="iTour Mercedes interface gallery">
+      <div class="gallery-toolbar"><span><i class="fas fa-layer-group" aria-hidden="true"></i> Interface gallery <span class="gallery-screen-total">07 SCREENS</span></span><button type="button" class="gallery-play" aria-pressed="false"><i class="fas fa-play" aria-hidden="true"></i><span>Play tour</span></button></div>
+      <div class="gallery-stage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="iTour Mercedes screens; use the left and right arrow keys">
+        <div class="gallery-track">
+          <button type="button" class="gallery-slide" aria-label="Expand iTour Mercedes screen 1"><span class="screen-frame-bar" aria-hidden="true"><span>&bull;&bull;&bull;</span><span>iTour Mercedes</span><i class="fas fa-expand-alt"></i></span><img src="assets/projects/itour-mercedes/home.png" alt="iTour Mercedes, screen 1" loading="lazy" decoding="async"></button>
+          <button type="button" class="gallery-slide" aria-label="Expand iTour Mercedes screen 2"><span class="screen-frame-bar" aria-hidden="true"><span>&bull;&bull;&bull;</span><span>iTour Mercedes</span><i class="fas fa-expand-alt"></i></span><img src="assets/projects/itour-mercedes/destinations.png" alt="iTour Mercedes, screen 2" loading="lazy" decoding="async"></button>
+          <button type="button" class="gallery-slide" aria-label="Expand iTour Mercedes screen 3"><span class="screen-frame-bar" aria-hidden="true"><span>&bull;&bull;&bull;</span><span>iTour Mercedes</span><i class="fas fa-expand-alt"></i></span><img src="assets/projects/itour-mercedes/tours.png" alt="iTour Mercedes, screen 3" loading="lazy" decoding="async"></button>
+          <button type="button" class="gallery-slide" aria-label="Expand iTour Mercedes screen 4"><span class="screen-frame-bar" aria-hidden="true"><span>&bull;&bull;&bull;</span><span>iTour Mercedes</span><i class="fas fa-expand-alt"></i></span><img src="assets/projects/itour-mercedes/about.png" alt="iTour Mercedes, screen 4" loading="lazy" decoding="async"></button>
+          <button type="button" class="gallery-slide" aria-label="Expand iTour Mercedes screen 5"><span class="screen-frame-bar" aria-hidden="true"><span>&bull;&bull;&bull;</span><span>iTour Mercedes</span><i class="fas fa-expand-alt"></i></span><img src="assets/projects/itour-mercedes/apuao-pequena.png" alt="iTour Mercedes, screen 5" loading="lazy" decoding="async"></button>
+          <button type="button" class="gallery-slide" aria-label="Expand iTour Mercedes screen 6"><span class="screen-frame-bar" aria-hidden="true"><span>&bull;&bull;&bull;</span><span>iTour Mercedes</span><i class="fas fa-expand-alt"></i></span><img src="assets/projects/itour-mercedes/palms-farm-resort.png" alt="iTour Mercedes, screen 6" loading="lazy" decoding="async"></button>
+          <button type="button" class="gallery-slide" aria-label="Expand iTour Mercedes screen 7"><span class="screen-frame-bar" aria-hidden="true"><span>&bull;&bull;&bull;</span><span>iTour Mercedes</span><i class="fas fa-expand-alt"></i></span><img src="assets/projects/itour-mercedes/registration.png" alt="iTour Mercedes, screen 7" loading="lazy" decoding="async"></button>
+        </div>
+      </div>
+      <div class="gallery-caption">
+        <div class="gallery-current"><span class="gallery-counter">01 / 07</span><div><span class="gallery-caption-label">SCREEN PREVIEW</span><h3 class="gallery-title">Screen 01</h3></div></div>
+        <div class="gallery-controls"><button type="button" class="gallery-previous" aria-label="Previous screen"><i class="fas fa-arrow-left" aria-hidden="true"></i></button><button type="button" class="gallery-expand" aria-haspopup="dialog"><i class="fas fa-expand" aria-hidden="true"></i><span>Expand view</span></button><button type="button" class="gallery-next" aria-label="Next screen"><i class="fas fa-arrow-right" aria-hidden="true"></i></button></div>
+      </div>
+      <div class="gallery-thumbnails" role="group" aria-label="Choose a screen"></div>
+      <p class="gallery-announcement" role="status" aria-live="polite" aria-atomic="true"></p>
+    </div>
+    <div class="project-bottomline"><p><i class="far fa-hand-pointer" aria-hidden="true"></i> Select a preview to explore. Expand it for a closer look.</p><a href="#contact">Have a project in mind? <i class="fas fa-arrow-up" aria-hidden="true"></i></a></div>
+  </div>
+</section>
+
+<section id="project2" class="project-details project-showcase hidden format-mobile" aria-labelledby="project2-title">
+  <div class="project-shell">
+    <div class="project-topline">
+      <button type="button" class="back-btn"><i class="fas fa-arrow-left" aria-hidden="true"></i> All projects</button>
+      <span class="project-index">SELECTED WORK / 02</span>
+      <button type="button" class="project-next" data-next-project="project3">Next project <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+    </div>
+    <header class="project-header">
+      <div><span class="project-eyebrow">Media / Mobile application</span><h2 id="project2-title" tabindex="-1">M &amp; V Library</h2></div>
+      <p>A mobile media library for organizing collections and enjoying music and videos in one place.</p>
+    </header>
+    <div class="project-gallery" aria-label="M &amp; V Library interface gallery">
+      <div class="gallery-toolbar"><span><i class="fas fa-layer-group" aria-hidden="true"></i> Interface gallery <span class="gallery-screen-total">07 SCREENS</span></span><button type="button" class="gallery-play" aria-pressed="false"><i class="fas fa-play" aria-hidden="true"></i><span>Play tour</span></button></div>
+      <div class="gallery-stage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="M &amp; V Library screens; use the left and right arrow keys">
+        <div class="gallery-track">
+          <button type="button" class="gallery-slide" aria-label="Expand M &amp; V Library screen 1"><span class="screen-frame-bar" aria-hidden="true"><span>&bull;&bull;&bull;</span><span>M &amp; V Library</span><i class="fas fa-expand-alt"></i></span><img src="Project2img1.png" alt="M &amp; V Library, screen 1" loading="lazy" decoding="async"></button>
+          <button type="button" class="gallery-slide" aria-label="Expand M &amp; V Library screen 2"><span class="screen-frame-bar" aria-hidden="true"><span>&bull;&bull;&bull;</span><span>M &amp; V Library</span><i class="fas fa-expand-alt"></i></span><img src="Project2img2.png" alt="M &amp; V Library, screen 2" loading="lazy" decoding="async"></button>
+          <button type="button" class="gallery-slide" aria-label="Expand M &amp; V Library screen 3"><span class="screen-frame-bar" aria-hidden="true"><span>&bull;&bull;&bull;</span><span>M &amp; V Library</span><i class="fas fa-expand-alt"></i></span><img src="Project2img3.png" alt="M &amp; V Library, screen 3" loading="lazy" decoding="async"></button>
+          <button type="button" class="gallery-slide" aria-label="Expand M &amp; V Library screen 4"><span class="screen-frame-bar" aria-hidden="true"><span>&bull;&bull;&bull;</span><span>M &amp; V Library</span><i class="fas fa-expand-alt"></i></span><img src="Project2img4.png" alt="M &amp; V Library, screen 4" loading="lazy" decoding="async"></button>
+          <button type="button" class="gallery-slide" aria-label="Expand M &amp; V Library screen 5"><span class="screen-frame-bar" aria-hidden="true"><span>&bull;&bull;&bull;</span><span>M &amp; V Library</span><i class="fas fa-expand-alt"></i></span><img src="Project2img5.png" alt="M &amp; V Library, screen 5" loading="lazy" decoding="async"></button>
+          <button type="button" class="gallery-slide" aria-label="Expand M &amp; V Library screen 6"><span class="screen-frame-bar" aria-hidden="true"><span>&bull;&bull;&bull;</span><span>M &amp; V Library</span><i class="fas fa-expand-alt"></i></span><img src="Project2img6.png" alt="M &amp; V Library, screen 6" loading="lazy" decoding="async"></button>
+          <button type="button" class="gallery-slide" aria-label="Expand M &amp; V Library screen 7"><span class="screen-frame-bar" aria-hidden="true"><span>&bull;&bull;&bull;</span><span>M &amp; V Library</span><i class="fas fa-expand-alt"></i></span><img src="Project2img7.png" alt="M &amp; V Library, screen 7" loading="lazy" decoding="async"></button>
+        </div>
+      </div>
+      <div class="gallery-caption">
+        <div class="gallery-current"><span class="gallery-counter">01 / 07</span><div><span class="gallery-caption-label">SCREEN PREVIEW</span><h3 class="gallery-title">Screen 01</h3></div></div>
+        <div class="gallery-controls"><button type="button" class="gallery-previous" aria-label="Previous screen"><i class="fas fa-arrow-left" aria-hidden="true"></i></button><button type="button" class="gallery-expand" aria-haspopup="dialog"><i class="fas fa-expand" aria-hidden="true"></i><span>Expand view</span></button><button type="button" class="gallery-next" aria-label="Next screen"><i class="fas fa-arrow-right" aria-hidden="true"></i></button></div>
+      </div>
+      <div class="gallery-thumbnails" role="group" aria-label="Choose a screen"></div>
+      <p class="gallery-announcement" role="status" aria-live="polite" aria-atomic="true"></p>
+    </div>
+    <div class="project-bottomline"><p><i class="far fa-hand-pointer" aria-hidden="true"></i> Select a preview to explore. Expand it for a closer look.</p><a href="#contact">Have a project in mind? <i class="fas fa-arrow-up" aria-hidden="true"></i></a></div>
+  </div>
+</section>
+
+<section id="project3" class="project-details project-showcase hidden" aria-labelledby="project3-title">
+  <div class="project-shell">
+    <div class="project-topline">
+      <button type="button" class="back-btn"><i class="fas fa-arrow-left" aria-hidden="true"></i> All projects</button>
+      <span class="project-index">SELECTED WORK / 03</span>
+      <button type="button" class="project-next" data-next-project="project4">Next project <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+    </div>
+    <header class="project-header">
+      <div><span class="project-eyebrow">Wellness / Website</span><h2 id="project3-title" tabindex="-1">Healthier You</h2></div>
+      <p>A nutrition and wellness website for exploring services and scheduling consultations.</p>
+    </header>
+    <div class="project-gallery" aria-label="Healthier You interface gallery">
+      <div class="gallery-toolbar"><span><i class="fas fa-layer-group" aria-hidden="true"></i> Interface gallery <span class="gallery-screen-total">07 SCREENS</span></span><button type="button" class="gallery-play" aria-pressed="false"><i class="fas fa-play" aria-hidden="true"></i><span>Play tour</span></button></div>
+      <div class="gallery-stage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Healthier You screens; use the left and right arrow keys">
+        <div class="gallery-track">
+          <button type="button" class="gallery-slide" aria-label="Expand Healthier You screen 1"><span class="screen-frame-bar" aria-hidden="true"><span>&bull;&bull;&bull;</span><span>Healthier You</span><i class="fas fa-expand-alt"></i></span><img src="Project3img1.png" alt="Healthier You, screen 1" loading="lazy" decoding="async"></button>
+          <button type="button" class="gallery-slide" aria-label="Expand Healthier You screen 2"><span class="screen-frame-bar" aria-hidden="true"><span>&bull;&bull;&bull;</span><span>Healthier You</span><i class="fas fa-expand-alt"></i></span><img src="Project3img2.png" alt="Healthier You, screen 2" loading="lazy" decoding="async"></button>
+          <button type="button" class="gallery-slide" aria-label="Expand Healthier You screen 3"><span class="screen-frame-bar" aria-hidden="true"><span>&bull;&bull;&bull;</span><span>Healthier You</span><i class="fas fa-expand-alt"></i></span><img src="Project3img3.png" alt="Healthier You, screen 3" loading="lazy" decoding="async"></button>
+          <button type="button" class="gallery-slide" aria-label="Expand Healthier You screen 4"><span class="screen-frame-bar" aria-hidden="true"><span>&bull;&bull;&bull;</span><span>Healthier You</span><i class="fas fa-expand-alt"></i></span><img src="Project3img4.png" alt="Healthier You, screen 4" loading="lazy" decoding="async"></button>
+          <button type="button" class="gallery-slide" aria-label="Expand Healthier You screen 5"><span class="screen-frame-bar" aria-hidden="true"><span>&bull;&bull;&bull;</span><span>Healthier You</span><i class="fas fa-expand-alt"></i></span><img src="Project3img5.png" alt="Healthier You, screen 5" loading="lazy" decoding="async"></button>
+          <button type="button" class="gallery-slide" aria-label="Expand Healthier You screen 6"><span class="screen-frame-bar" aria-hidden="true"><span>&bull;&bull;&bull;</span><span>Healthier You</span><i class="fas fa-expand-alt"></i></span><img src="Project3img6.png" alt="Healthier You, screen 6" loading="lazy" decoding="async"></button>
+          <button type="button" class="gallery-slide" aria-label="Expand Healthier You screen 7"><span class="screen-frame-bar" aria-hidden="true"><span>&bull;&bull;&bull;</span><span>Healthier You</span><i class="fas fa-expand-alt"></i></span><img src="Project3img7.png" alt="Healthier You, screen 7" loading="lazy" decoding="async"></button>
+        </div>
+      </div>
+      <div class="gallery-caption">
+        <div class="gallery-current"><span class="gallery-counter">01 / 07</span><div><span class="gallery-caption-label">SCREEN PREVIEW</span><h3 class="gallery-title">Screen 01</h3></div></div>
+        <div class="gallery-controls"><button type="button" class="gallery-previous" aria-label="Previous screen"><i class="fas fa-arrow-left" aria-hidden="true"></i></button><button type="button" class="gallery-expand" aria-haspopup="dialog"><i class="fas fa-expand" aria-hidden="true"></i><span>Expand view</span></button><button type="button" class="gallery-next" aria-label="Next screen"><i class="fas fa-arrow-right" aria-hidden="true"></i></button></div>
+      </div>
+      <div class="gallery-thumbnails" role="group" aria-label="Choose a screen"></div>
+      <p class="gallery-announcement" role="status" aria-live="polite" aria-atomic="true"></p>
+    </div>
+    <div class="project-bottomline"><p><i class="far fa-hand-pointer" aria-hidden="true"></i> Select a preview to explore. Expand it for a closer look.</p><a href="#contact">Have a project in mind? <i class="fas fa-arrow-up" aria-hidden="true"></i></a></div>
+  </div>
+</section>
+
+<section id="project4" class="project-details project-showcase hidden" aria-labelledby="project4-title">
+  <div class="project-shell">
+    <div class="project-topline">
+      <button type="button" class="back-btn"><i class="fas fa-arrow-left" aria-hidden="true"></i> All projects</button>
+      <span class="project-index">SELECTED WORK / 04</span>
+      <button type="button" class="project-next" data-next-project="project1">Next project <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+    </div>
+    <header class="project-header">
+      <div><span class="project-eyebrow">Food &amp; beverage / Website</span><h2 id="project4-title" tabindex="-1">Miekoys Pizza</h2></div>
+      <p>A restaurant website for browsing the pizza menu and finding store information.</p>
+    </header>
+    <div class="project-gallery" aria-label="Miekoys Pizza interface gallery">
+      <div class="gallery-toolbar"><span><i class="fas fa-layer-group" aria-hidden="true"></i> Interface gallery <span class="gallery-screen-total">07 SCREENS</span></span><button type="button" class="gallery-play" aria-pressed="false"><i class="fas fa-play" aria-hidden="true"></i><span>Play tour</span></button></div>
+      <div class="gallery-stage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Miekoys Pizza screens; use the left and right arrow keys">
+        <div class="gallery-track">
+          <button type="button" class="gallery-slide" aria-label="Expand Miekoys Pizza screen 1"><span class="screen-frame-bar" aria-hidden="true"><span>&bull;&bull;&bull;</span><span>Miekoys Pizza</span><i class="fas fa-expand-alt"></i></span><img src="Project4img1.png" alt="Miekoys Pizza, screen 1" loading="lazy" decoding="async"></button>
+          <button type="button" class="gallery-slide" aria-label="Expand Miekoys Pizza screen 2"><span class="screen-frame-bar" aria-hidden="true"><span>&bull;&bull;&bull;</span><span>Miekoys Pizza</span><i class="fas fa-expand-alt"></i></span><img src="Project4img2.png" alt="Miekoys Pizza, screen 2" loading="lazy" decoding="async"></button>
+          <button type="button" class="gallery-slide" aria-label="Expand Miekoys Pizza screen 3"><span class="screen-frame-bar" aria-hidden="true"><span>&bull;&bull;&bull;</span><span>Miekoys Pizza</span><i class="fas fa-expand-alt"></i></span><img src="Project4img3.png" alt="Miekoys Pizza, screen 3" loading="lazy" decoding="async"></button>
+          <button type="button" class="gallery-slide" aria-label="Expand Miekoys Pizza screen 4"><span class="screen-frame-bar" aria-hidden="true"><span>&bull;&bull;&bull;</span><span>Miekoys Pizza</span><i class="fas fa-expand-alt"></i></span><img src="Project4img4.png" alt="Miekoys Pizza, screen 4" loading="lazy" decoding="async"></button>
+          <button type="button" class="gallery-slide" aria-label="Expand Miekoys Pizza screen 5"><span class="screen-frame-bar" aria-hidden="true"><span>&bull;&bull;&bull;</span><span>Miekoys Pizza</span><i class="fas fa-expand-alt"></i></span><img src="Project4img5.png" alt="Miekoys Pizza, screen 5" loading="lazy" decoding="async"></button>
+          <button type="button" class="gallery-slide" aria-label="Expand Miekoys Pizza screen 6"><span class="screen-frame-bar" aria-hidden="true"><span>&bull;&bull;&bull;</span><span>Miekoys Pizza</span><i class="fas fa-expand-alt"></i></span><img src="Project4img6.png" alt="Miekoys Pizza, screen 6" loading="lazy" decoding="async"></button>
+          <button type="button" class="gallery-slide" aria-label="Expand Miekoys Pizza screen 7"><span class="screen-frame-bar" aria-hidden="true"><span>&bull;&bull;&bull;</span><span>Miekoys Pizza</span><i class="fas fa-expand-alt"></i></span><img src="Project4img7.png" alt="Miekoys Pizza, screen 7" loading="lazy" decoding="async"></button>
+        </div>
+      </div>
+      <div class="gallery-caption">
+        <div class="gallery-current"><span class="gallery-counter">01 / 07</span><div><span class="gallery-caption-label">SCREEN PREVIEW</span><h3 class="gallery-title">Screen 01</h3></div></div>
+        <div class="gallery-controls"><button type="button" class="gallery-previous" aria-label="Previous screen"><i class="fas fa-arrow-left" aria-hidden="true"></i></button><button type="button" class="gallery-expand" aria-haspopup="dialog"><i class="fas fa-expand" aria-hidden="true"></i><span>Expand view</span></button><button type="button" class="gallery-next" aria-label="Next screen"><i class="fas fa-arrow-right" aria-hidden="true"></i></button></div>
+      </div>
+      <div class="gallery-thumbnails" role="group" aria-label="Choose a screen"></div>
+      <p class="gallery-announcement" role="status" aria-live="polite" aria-atomic="true"></p>
+    </div>
+    <div class="project-bottomline"><p><i class="far fa-hand-pointer" aria-hidden="true"></i> Select a preview to explore. Expand it for a closer look.</p><a href="#contact">Have a project in mind? <i class="fas fa-arrow-up" aria-hidden="true"></i></a></div>
+  </div>
+</section>
+
+<dialog id="project-viewer" aria-labelledby="project-viewer-title">
+  <div class="project-viewer-header"><div><span class="project-eyebrow">INTERFACE DETAIL</span><h2 id="project-viewer-title"></h2></div><div class="project-viewer-actions"><a id="project-viewer-original" target="_blank" rel="noopener noreferrer" aria-label="Open original image in a new tab"><i class="fas fa-external-link-alt" aria-hidden="true"></i></a><button type="button" id="project-viewer-close" aria-label="Close image viewer"><i class="fas fa-times" aria-hidden="true"></i></button></div></div>
+  <div class="project-viewer-canvas"><img id="project-viewer-image" alt=""></div>
+  <div class="project-viewer-footer"><button type="button" id="project-viewer-previous"><i class="fas fa-arrow-left" aria-hidden="true"></i> Previous</button><p id="project-viewer-count" role="status" aria-live="polite"></p><button type="button" id="project-viewer-next">Next <i class="fas fa-arrow-right" aria-hidden="true"></i></button></div>
+</dialog>
+
+<!-- CREDENTIALS: publish records in credentials-data.js. -->
+<section id="credentials" aria-labelledby="credentials-title">
+  <header class="section-heading section-heading-with-controls">
+    <div class="section-heading-copy"><h2 id="credentials-title">My <span>Credentials</span></h2><p>Certifications, professional eligibility, and seminars.</p></div>
+    <div class="section-controls"><span class="section-control-label">FILTER BY TYPE</span>
+      <div class="credential-filters" role="group" aria-label="Filter credentials">
+        <button type="button" data-credential-filter="all" aria-pressed="true" aria-controls="credential-grid">All</button>
+        <button type="button" data-credential-filter="qualification" aria-pressed="false" aria-controls="credential-grid">Qualifications</button>
+        <button type="button" data-credential-filter="learning" aria-pressed="false" aria-controls="credential-grid">Seminars &amp; training</button>
+      </div>
+    </div>
+  </header>
+  <div class="credentials-layout">
+    <div class="credentials-collection">
+      <p id="credential-status" class="credential-status" role="status" aria-live="polite"></p>
+      <div id="credential-grid" class="credential-grid"></div>
+      <noscript><p class="credential-status">Enable JavaScript to browse credentials.</p></noscript>
     </div>
   </div>
 </section>
 
-<!-- Project 2 -->
-<section id="project2" class="project-details hidden">
-  <button class="back-btn">← Back</button>
-  <h2>Project 2: M & V Library</h2>
-  <p>A smart media app for managing and enjoying music and videos.</p>
-  <div class="image-rotation vertical project2">
-    <div class="carousel">
-      <img src="Project2img1.png" alt="M&V App 1">
-      <img src="Project2img2.png" alt="M&V App 2">
-      <img src="Project2img3.png" alt="M&V App 3">
-      <img src="Project2img4.png" alt="M&V App 4">
-      <img src="Project2img5.png" alt="M&V App 5">
-      <img src="Project2img6.png" alt="M&V App 6">
-      <img src="Project2img7.png" alt="M&V App 7">
-    </div>
-  </div>
-</section>
-
-<!-- Project 3 -->
-<section id="project3" class="project-details hidden">
-  <button class="back-btn">← Back</button>
-  <h2>Project 3: Healthier You Website</h2>
-  <p>A booking and consultation platform for diet and wellness programs.</p>
-  <div class="image-rotation horizontal">
-    <div class="carousel">
-      <img src="Project3img1.png" alt="Health Website 1">
-      <img src="Project3img2.png" alt="Health Website 2">
-      <img src="Project3img3.png" alt="Health Website 3">
-      <img src="Project3img4.png" alt="Health Website 4">
-      <img src="Project3img5.png" alt="Health Website 5">
-      <img src="Project3img6.png" alt="Health Website 6">
-      <img src="Project3img7.png" alt="Health Website 7">
-    </div>
-  </div>
-</section>
-
-<!-- Project 4 -->
-<section id="project4" class="project-details hidden">
-  <button class="back-btn">← Back</button>
-  <h2>Project 4: Miekoys Pizza Website</h2>
-  <p>Order delicious pizzas online and explore menu options in one place.</p>
-  <div class="image-rotation horizontal">
-    <div class="carousel">
-      <img src="Project4img1.png" alt="Pizza Website 1">
-      <img src="Project4img2.png" alt="Pizza Website 2">
-      <img src="Project4img3.png" alt="Pizza Website 3">
-      <img src="Project4img4.png" alt="Pizza Website 4">
-      <img src="Project4img5.png" alt="Pizza Website 5">
-      <img src="Project4img6.png" alt="Pizza Website 6">
-      <img src="Project4img7.png" alt="Pizza Website 7">
-    </div>
-  </div>
-</section>
-
-<!-- pop up image -->
-<div id="imageModal" class="modal hidden">
-  <img id="modalImage" src="" alt="Expanded image">
-</div>
+<dialog id="credential-dialog" aria-labelledby="credential-dialog-title">
+  <div class="credential-dialog-header"><span class="credentials-kicker">CREDENTIAL DETAILS</span><button type="button" id="credential-dialog-close" aria-label="Close credential details"><i class="fas fa-times" aria-hidden="true"></i></button></div>
+  <div class="credential-dialog-content"><p id="credential-dialog-category" class="credential-category"></p><h2 id="credential-dialog-title"></h2><p id="credential-dialog-issuer"></p><dl id="credential-dialog-meta"></dl><p id="credential-dialog-description"></p><div id="credential-document"></div><a id="credential-file-link" target="_blank" rel="noopener noreferrer">Open certificate <i class="fas fa-external-link-alt" aria-hidden="true"></i></a></div>
+</dialog>
 
 <!-- CONTACT SECTION -->
-<section id="contact">
-  <h2 style="color: #f0f0f0;">Contact <span class="highlight">Me!</span></h2>
-  <br><br>
+<section id="contact" aria-labelledby="contact-title">
+  <header class="section-heading section-heading-with-controls">
+    <div class="section-heading-copy"><h2 id="contact-title">Let's <span>Connect</span></h2><p>Have an idea? Let's make something thoughtful together.</p></div>
+    <div class="section-controls">
+      <div class="section-shortcuts" role="group" aria-label="Contact shortcuts">
+        <a href="#contact-message-form"><span class="section-shortcut-icon"><i class="far fa-comment" aria-hidden="true"></i></span><span><strong>Message me</strong><small>Tell me about your idea</small></span><i class="fas fa-arrow-down" aria-hidden="true"></i></a>
+        <button type="button" data-copy-email aria-describedby="email-copy-status"><span class="section-shortcut-icon"><i class="far fa-copy" aria-hidden="true"></i></span><span><strong data-copy-label>Copy email</strong><small>Keep my contact handy</small></span><i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+      </div>
+      <p id="email-copy-status" class="section-action-status" role="status" aria-live="polite"></p>
+      <input id="email-copy-fallback" class="email-copy-fallback" type="text" readonly aria-label="Email address to copy" hidden>
+    </div>
+  </header>
   <div class="contact-container">
     <div class="contact-info">
-      <h2>Contact</h2>
-      <p><strong>Email:</strong> <a href="mailto:johnjaspherdelapacion29@gmail.com.com">johnjaspherdelapacion29@gmail.com</a></p>
-      <p><strong>Phone:</strong> <a href="tel:+639461363214">+63 946 136 3214</a></p>
-      <div class="social-links">
-          <p>
-            <img src="icons8-facebook-24.png" alt="Facebook" class="social-icon"> 
-            <a href="https://www.facebook.com/jjaspherdp?mibextid=ZbWKwL" target="_blank">Facebook</a>
-          </p>
-          <p>
-            <img src="icons8-youtube-24.png" alt="Twitter" class="social-icon"> 
-            <a href="https://youtube.com/@rozonee?si=YHIzEKKSFkODoGzB"target="_blank">Youtube</a>
-          </p>
-          <p>
-            <img src="icons8-telegram-app-24.png" alt="Instagram" class="social-icon"> 
-            <a href="t.me/Jjaspher" target="_blank">Telegram</a>
-          </p>
-          <p>
-              <img src="icons8-instagram-24.png" alt="Instagram" class="social-icon"> 
-              <a href="https://www.instagram.com/jjaspher_dp/profilecard/?igsh=MTB0MWd2eXpwMjk2MQ==" target="_blank">Instagram</a>
-          </p>
-          <p>
-              <img src="icons8-tiktok-24.png" alt="Instagram" class="social-icon"> 
-              <a href="https://www.tiktok.com/@jjasphrdp?_t=ZS-90Tphl3YVbM&_r=1" target="_blank">Tiktok</a>
-          </p>
-        </div>
+      <span class="contact-kicker">START A CONVERSATION</span>
+      <h3>Good work starts<br>with a hello.</h3>
+      <p class="contact-lead">For project inquiries or collaborations, send me a message. I'd love to hear what you have in mind.</p>
+      <a class="contact-detail" href="mailto:johnjaspherdelapacion29@gmail.com"><span class="contact-detail-icon"><i class="far fa-envelope" aria-hidden="true"></i></span><span><small>Email me</small>johnjaspherdelapacion29@gmail.com</span><i class="fas fa-arrow-up" aria-hidden="true"></i></a>
+      <a class="contact-detail" href="tel:+639461363214"><span class="contact-detail-icon"><i class="fas fa-phone-alt" aria-hidden="true"></i></span><span><small>Call me</small>+63 946 136 3214</span><i class="fas fa-arrow-up" aria-hidden="true"></i></a>
+      <div class="contact-socials" role="group" aria-label="Connect on social media">
+        <a href="https://www.linkedin.com/in/jjaspher-dp" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+        <a href="https://www.facebook.com/jjaspherdp" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+        <a href="https://youtube.com/@rozonee" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+        <a href="https://t.me/Jjaspher" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><i class="fab fa-telegram-plane" aria-hidden="true"></i></a>
+        <a href="https://www.instagram.com/jjaspher_dp/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+        <a href="https://www.tiktok.com/@jjaspherdp" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fab fa-tiktok" aria-hidden="true"></i></a>
+      </div>
     </div>
-
-    <!-- Right Side: Contact Form -->
-    <div class="contact-form">
-      <h3>Get in Touch</h3>
+    <div id="contact-message-form" class="contact-form" tabindex="-1">
+      <h3>Tell me about your idea</h3>
+      <p class="form-description">Fill in the details to open an email draft in your email app.</p>
       <form id="contactForm" action="mailto:johnjaspherdelapacion29@gmail.com" method="post" enctype="text/plain">
-          <input type="text" name="name" placeholder="Name" required>
-          <input type="email" name="email" placeholder="Email" required>
-          <textarea name="message" placeholder="Message" rows="5" required></textarea>
-          <button type="submit">Send</button>
+        <div class="form-row">
+          <div class="form-field"><label for="contact-name">Your name</label><input id="contact-name" type="text" name="name" placeholder="John Doe" autocomplete="name" required></div>
+          <div class="form-field"><label for="contact-email">Email address</label><input id="contact-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required></div>
+        </div>
+        <div class="form-field"><label for="contact-message">Your message</label><textarea id="contact-message" name="message" placeholder="What would you like to build?" rows="6" required></textarea></div>
+        <button type="submit">Open email draft <i class="fas fa-arrow-up" aria-hidden="true"></i></button>
+        <p id="contact-status" role="status" aria-live="polite"></p>
       </form>
     </div>
   </div>
-  <br><br><br><br><br><br>
-
 </section>
-  
 
 <!-- FOOTER -->
-<footer class="footercard">
-  <div class="footercard-container">
-    <div class="footercard-left">
-      <div class="footercard-logos">
-        <img src="circlelogo.png" alt="Circle Logo" class="footercard-logo-circle">
-        <img src="rectanglelogo.png" alt="Rectangle Logo" class="footercard-logo-rect">
-      </div>
-      <p class="footercard-desc">
-        Hi! I'm John Jaspher O. Dela Pacion, a student and passionate developer creating interactive web experiences.
-      </p>
-
-      <!-- Social Icons -->
-      <div class="footercard-social-card card">
-        <ul>
-          <li class="iso-pro">
-            <span></span><span></span><span></span>
-            <a href="https://www.facebook.com/jjaspherdp?mibextid=ZbWKwL" target="_blank">
-              <img src="facebooklogo.png" alt="Facebook" class="svg"></a>
-            <div class="text">Facebook</div>
-          </li>
-          <li class="iso-pro">
-            <span></span><span></span><span></span>
-            <a href="https://youtube.com/@rozonee?si=YHIzEKKSFkODoGzB" target="_blank">
-            <img src="youtubelogo.png" alt="YouTube" class="svg"></a>
-            <div class="text">YouTube</div>
-          </li>
-          <li class="iso-pro">
-            <span></span><span></span><span></span>
-            <a href="www.linkedin.com/in/jjaspher-dp" target="_blank">
-            <img src="linkedinlogo.png" alt="LinkedIn" class="svg"></a>
-            <div class="text">LinkedIn</div>
-          </li>
-          <li class="iso-pro">
-            <span></span><span></span><span></span>
-            <a href="t.me/Jjaspher" target="_blank">
-            <img src="telegramlogo.png" alt="Telegram" class="svg"></a>
-            <div class="text">Telegram</div>
-          </li>
-          <li class="iso-pro">
-            <span></span><span></span><span></span>
-            <a href="https://www.instagram.com/jjaspher_dp/profilecard/?igsh=MTB0MWd2eXpwMjk2MQ==" target="_blank">
-            <img src="instagramlogo.png" alt="Instagram" class="svg"></a>
-            <div class="text">Instagram</div>
-          </li>
-          <li class="iso-pro">
-            <span></span><span></span><span></span>
-            <a href="https://www.tiktok.com/@jjaspherdp?_t=8s9qGRbRbgl&_r=1" target="_blank">
-            <img src="tiktoklogo.png" alt="TikTok" class="svg"></a>
-            <div class="text">TikTok</div>
-          </li>
-        </ul>
-      </div>
+<footer id="site-footer" class="footercard">
+  <div class="footer-main">
+    <div class="footer-brand">
+      <a class="footercard-logos" href="#home" aria-label="John Jaspher, back to home"><img src="circlelogo.png" alt="" class="footercard-logo-circle" loading="lazy"><img src="rectanglelogo.png" alt="John Jaspher" class="footercard-logo-rect" loading="lazy"></a>
+      <p>Thoughtful design. Clean code.<br>Digital experiences made for people.</p>
     </div>
-
-    <div class="footercard-right">
-      <h3>Quick Links</h3>
-      <ul>
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About Me</a></li>
-        <li><a href="#portfolio">Portfolio</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-      <h3>Contact</h3>
-      <p>Email: johnjaspherdelapacion29@gmail.com</p>
-      <p>Phone: +63 912 345 6789</p>
-    </div>
+    <div class="footer-navigation"><h3>Explore</h3><a href="#home">Home</a><a href="#about">About me</a><a href="#skills">Skills</a><a href="#portfolio">Projects</a><a href="#credentials">Credentials</a></div>
+    <div class="footer-contact"><h3>Stay in touch</h3><a href="mailto:johnjaspherdelapacion29@gmail.com">johnjaspherdelapacion29@gmail.com</a><a href="tel:+639461363214">+63 946 136 3214</a><span>Camarines Norte, Philippines</span></div>
   </div>
-
-  <!-- Copyright -->
-  <p class="footercard-copyright">&copy; 2024 John Jaspher O. Dela Pacion.</p>
-
+  <div class="footer-bottom"><p>&copy; 2024 John Jaspher O. Dela Pacion.</p><a href="#home">Back to top <i class="fas fa-arrow-up" aria-hidden="true"></i></a></div>
 </footer>
+
+
+<script src="credentials-data.js"></script>
 <script src="script.js"></script>
+<script src="project-gallery.js"></script>
 
 </body>
 </html>
