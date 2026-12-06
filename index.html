@@ -714,18 +714,24 @@
 <!-- CREDENTIALS: publish records in credentials-data.js. -->
 <section id="credentials" aria-labelledby="credentials-title">
   <header class="section-heading section-heading-with-controls">
-    <div class="section-heading-copy"><h2 id="credentials-title">My <span>Credentials</span></h2><p>Certifications, professional eligibility, and seminars.</p></div>
-    <div class="section-controls"><span class="section-control-label">FILTER BY TYPE</span>
+    <div class="section-heading-copy">
+      <h2 id="credentials-title">My <span>Credentials</span></h2>
+      <p>Professional qualifications and seminars I’ve attended.</p>
+    </div>
+    <div class="section-controls">
+      <div class="section-control-caption">
+        <span class="section-control-label">EXPLORE CREDENTIALS</span>
+        <p id="credential-status" class="credential-status" role="status" aria-live="polite" aria-atomic="true"></p>
+      </div>
       <div class="credential-filters" role="group" aria-label="Filter credentials">
-        <button type="button" data-credential-filter="all" aria-pressed="true" aria-controls="credential-grid">All</button>
-        <button type="button" data-credential-filter="qualification" aria-pressed="false" aria-controls="credential-grid">Qualifications</button>
-        <button type="button" data-credential-filter="learning" aria-pressed="false" aria-controls="credential-grid">Seminars &amp; training</button>
+        <button type="button" data-credential-filter="all" aria-pressed="true" aria-controls="credential-grid">All <span data-credential-count="all"></span></button>
+        <button type="button" data-credential-filter="qualification" aria-pressed="false" aria-controls="credential-grid">Qualifications <span data-credential-count="qualification"></span></button>
+        <button type="button" data-credential-filter="learning" aria-pressed="false" aria-controls="credential-grid">Seminars <span data-credential-count="learning"></span></button>
       </div>
     </div>
   </header>
   <div class="credentials-layout">
     <div class="credentials-collection">
-      <p id="credential-status" class="credential-status" role="status" aria-live="polite"></p>
       <div id="credential-grid" class="credential-grid"></div>
       <noscript><p class="credential-status">Enable JavaScript to browse credentials.</p></noscript>
     </div>
@@ -734,7 +740,18 @@
 
 <dialog id="credential-dialog" aria-labelledby="credential-dialog-title">
   <div class="credential-dialog-header"><span class="credentials-kicker">CREDENTIAL DETAILS</span><button type="button" id="credential-dialog-close" aria-label="Close credential details"><i class="fas fa-times" aria-hidden="true"></i></button></div>
-  <div class="credential-dialog-content"><p id="credential-dialog-category" class="credential-category"></p><h2 id="credential-dialog-title"></h2><p id="credential-dialog-issuer"></p><dl id="credential-dialog-meta"></dl><p id="credential-dialog-description"></p><div id="credential-document"></div><a id="credential-file-link" target="_blank" rel="noopener noreferrer">Open certificate <i class="fas fa-external-link-alt" aria-hidden="true"></i></a></div>
+  <div class="credential-dialog-content">
+    <div class="credential-dialog-info">
+      <p id="credential-dialog-category" class="credential-category"></p>
+      <h2 id="credential-dialog-title"></h2>
+      <p id="credential-dialog-issuer"></p>
+      <dl id="credential-dialog-meta"></dl>
+      <p id="credential-dialog-description"></p>
+      <p id="credential-privacy-note" class="credential-privacy-note" hidden>Handwritten signatures are covered for privacy.</p>
+      <a id="credential-file-link" target="_blank" rel="noopener noreferrer">Open certificate <i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+    </div>
+    <div id="credential-document"></div>
+  </div>
 </dialog>
 
 <!-- CONTACT SECTION -->

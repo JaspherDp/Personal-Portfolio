@@ -613,7 +613,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function showRecord(record, trigger) {
     previousFocus = trigger;
     previousOverflow = document.body.style.overflow;
-    document.getElementById('credential-dialog-category').textContent = categories[record.category].label;
+    document.getElementById('credential-dialog-category').textContent = record.typeLabel || categories[record.category].label;
     document.getElementById('credential-dialog-title').textContent = record.title;
     document.getElementById('credential-dialog-issuer').textContent = record.issuer || '';
     document.getElementById('credential-dialog-issuer').hidden = !record.issuer;
@@ -634,6 +634,7 @@ document.addEventListener('DOMContentLoaded', () => {
     fileLink.removeAttribute('href');
     const url = documentUrl(record.file);
     fileLink.hidden = !url;
+    document.getElementById('credential-privacy-note').hidden = !url || !record.signaturesRedacted;
     if (!url) documentArea.append(element('p', 'credential-status', 'No certificate file has been added yet.'));
     if (url) {
       fileLink.href = url.href;
@@ -656,9 +657,18 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('credential-dialog-close').focus();
   }
   const groups = [
-    { key: 'qualification', title: 'Qualifications', categories: ['certification', 'eligibility'] },
-    { key: 'learning', title: 'Seminars & training', categories: ['seminar', 'training'] }
+    { key: 'qualification', title: 'Professional qualifications', description: 'The foundations behind my work.', categories: ['certification', 'eligibility'] },
+    { key: 'learning', title: 'Seminars & training', description: 'Learning with the tech community.', categories: ['seminar', 'training'] }
   ];
+  const symbols = {
+    certification: 'fa-award', eligibility: 'fa-user-check',
+    community: 'fa-users', design: 'fa-bezier-curve', blockchain: 'fa-cubes', web: 'fa-code'
+  };
+  document.querySelectorAll('[data-credential-count]').forEach(counter => {
+    const key = counter.dataset.credentialCount;
+    const group = groups.find(item => item.key === key);
+    counter.textContent = records.filter(record => key === 'all' || group?.categories.includes(record.category)).length;
+  });
   function render() {
     const visibleGroups = groups.filter(group => activeFilter === 'all' || activeFilter === group.key);
     const visibleRecords = records.filter(record => visibleGroups.some(group => group.categories.includes(record.category)));
@@ -674,34 +684,47 @@ document.addEventListener('DOMContentLoaded', () => {
     visibleGroups.forEach(group => {
       const entries = records.filter(record => group.categories.includes(record.category));
       if (!entries.length) return;
-      const section = element('div', 'credential-group');
+      const section = element('section', 'credential-group credential-group--' + group.key);
       const heading = element('div', 'credential-group-heading');
+      const headingCopy = element('div');
       const title = element('h3', '', group.title);
-      const count = element('span', '', String(entries.length).padStart(2, '0'));
+      title.id = 'credential-group-' + group.key;
+      section.setAttribute('aria-labelledby', title.id);
+      headingCopy.append(title, element('p', '', group.description));
+      const count = element('span', 'credential-group-count', entries.length);
       count.setAttribute('aria-hidden', 'true');
-      heading.append(title, count);
+      heading.append(headingCopy, count);
       section.append(heading);
       entries.forEach((record, index) => {
         const card = element('article', 'credential-card is-entering');
         card.style.setProperty('--card-delay', index * 45 + 'ms');
+        const symbolKey = symbols[record.symbol] ? record.symbol : record.category;
+        const mark = element('span', 'credential-mark credential-mark--' + symbolKey);
+        mark.setAttribute('aria-hidden', 'true');
+        mark.append(icon(symbols[symbolKey] || 'fa-book-open'));
         const summary = element('div', 'credential-summary');
-        const category = categories[record.category].label;
-        summary.append(element('span', 'credential-category', category), element('h4', '', record.title));
+        const category = record.typeLabel || categories[record.category].label;
+        summary.append(element('span', 'credential-category', record.topic || category), element('h4', '', record.title));
         const date = formatDate(record.date);
-        if (record.issuer || date) summary.append(element('p', 'credential-meta', [record.issuer, date].filter(Boolean).join(' / ')));
-        const button = element('button', '', 'Details');
-        button.type = 'button';
-        button.setAttribute('aria-label', 'View ' + record.title);
-        button.setAttribute('aria-haspopup', 'dialog');
-        button.append(icon('fa-arrow-up'));
-        button.addEventListener('click', () => showRecord(record, button));
-        card.append(summary, button);
+        if (record.issuer || date) summary.append(element('p', 'credential-meta', [record.issuer, date].filter(Boolean).join(' · ')));
+        if (record.description) summary.append(element('p', 'credential-description', record.description));
+        if (documentUrl(record.file)) {
+          const button = element('button', 'credential-view', 'View certificate');
+          button.type = 'button';
+          button.setAttribute('aria-label', 'View certificate for ' + record.title);
+          button.setAttribute('aria-haspopup', 'dialog');
+          button.append(icon('fa-arrow-up'));
+          button.addEventListener('click', () => showRecord(record, button));
+          summary.append(button);
+        }
+        card.append(mark, summary);
         section.append(card);
       });
       grid.append(section);
     });
   }
   function setFilter(category) {
+    if (category === activeFilter) return;
     activeFilter = category;
     filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.credentialFilter === category)));
     render();

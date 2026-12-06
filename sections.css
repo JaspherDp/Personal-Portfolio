@@ -212,45 +212,73 @@ body.light-mode #site-footer { background: #e2eff1; }
 #portfolio .portfolio-item:is(:hover, :focus-within) .phone-front { transform: rotate(-3deg) translateY(-5px); }
 #portfolio .portfolio-item:is(:hover, :focus-within) .phone-back { transform: rotate(4deg) translateY(-7px); }
 
-/* Credentials use a compact record layout, with the qualifications as the focus. */
-.credentials-layout { max-width: 1140px; margin: auto; }
+/* Qualifications have a little weight; seminars read like a learning journal. */
+#credentials { background: #10272b; animation: none; }
+body.light-mode #credentials { background: #edf6f5 !important; animation: none !important; }
+.credentials-layout { width: 100%; max-width: 1140px; margin: auto; }
 .credentials-collection { min-width: 0; }
+#credentials .section-control-caption .credential-status { margin: 0; font-size: 0.7rem; }
 .credentials-kicker { color: var(--page-accent); font: 0.62rem 'Share Tech Mono', monospace; letter-spacing: 0.08em; }
-.credential-filters { display: flex; flex-wrap: wrap; gap: 6px; }
-.credential-filters button { min-height: 38px; padding: 9px 14px; border: 1px solid transparent; border-radius: 4px; color: var(--page-muted); background: transparent; font: 500 0.76rem 'Roboto', sans-serif; cursor: pointer; transition: color 220ms ease, background 220ms ease, border-color 220ms ease; }
+.credential-filters { display: flex; flex-wrap: wrap; gap: 7px; }
+.credential-filters button { display: inline-flex; align-items: center; gap: 9px; min-height: 42px; padding: 9px 16px; border: 1px solid transparent; border-radius: 24px; color: var(--page-muted); background: transparent; font: 400 0.8rem 'Roboto', sans-serif; cursor: pointer; transition: color 220ms ease, background 220ms ease, border-color 220ms ease; }
+.credential-filters button > span { font-size: 0.7rem; opacity: 0.7; }
 .credential-filters button:hover { color: var(--page-text); border-color: var(--page-line); }
-.credential-filters button[aria-pressed="true"] { color: #0b3035; background: #77e1e4; }
+.credential-filters button[aria-pressed="true"] { color: #153b3b; background: #c4e8df; }
 body.light-mode .credential-filters button[aria-pressed="true"] { color: #fff; background: #00777c; }
 .credential-status { margin: 0 0 24px; color: var(--page-muted); font-size: 0.75rem; line-height: 1.7; }
-.credential-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px; align-items: start; }
+.credential-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; align-items: start; }
 .credential-grid.is-filtered { grid-template-columns: minmax(0, 1fr); }
-.credential-group { min-width: 0; }
-.credential-group-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--page-line); }
-.credential-group-heading h3 { margin: 0; color: var(--page-text); font-size: 1rem; font-weight: 500; line-height: 1.5; }
-.credential-group-heading > span { color: var(--page-muted); font: 0.8rem 'Share Tech Mono', monospace; }
-.credential-card { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 20px; min-width: 0; min-height: 148px; padding: 26px 0; border-bottom: 1px solid var(--page-line); transition: border-color 280ms ease; }
-.credential-card:is(:hover, :focus-within) { border-bottom-color: var(--page-accent); }
+/* Nested groups must not inherit the global full-screen section layout. */
+.credential-group { display: block; min-width: 0; min-height: 0; }
+.credential-group-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 22px; }
+.credential-group-heading h3 { margin: 0; color: var(--page-text); font-size: 1.08rem; font-weight: 700; line-height: 1.5; letter-spacing: -0.015em; }
+.credential-group-heading p { margin: 5px 0 0; color: var(--page-muted); font-size: 0.78rem; line-height: 1.6; }
+.credential-group-count { display: grid; place-items: center; flex: 0 0 28px; height: 28px; border: 1px solid var(--page-line); border-radius: 50%; color: var(--page-muted); font-size: 0.75rem; }
+.credential-card { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: start; gap: 18px; min-width: 0; padding: 23px 0; border-bottom: 1px solid var(--page-line); }
+.credential-mark { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; background: rgba(119, 225, 228, 0.08); color: #9cddd0; font-size: 1.1rem; }
+.credential-mark--certification { background: rgba(232, 194, 129, 0.1); color: #e8c281; }
+.credential-mark--design { background: rgba(196, 174, 233, 0.1); color: #c4aee9; }
+.credential-mark--blockchain { background: rgba(142, 189, 236, 0.1); color: #8ebdec; }
+.credential-mark--web { background: rgba(232, 194, 129, 0.08); color: #e8c281; }
+body.light-mode .credential-mark { color: #287567; background: #dbece7; }
+body.light-mode .credential-mark--certification, body.light-mode .credential-mark--web { color: #876022; background: #f1e8d7; }
+body.light-mode .credential-mark--design { color: #725799; background: #e9e2f2; }
+body.light-mode .credential-mark--blockchain { color: #3f6c9c; background: #dfe9f3; }
 .credential-summary { min-width: 0; }
-.credential-category { color: var(--page-muted); font: 0.65rem/1.6 'Share Tech Mono', monospace; letter-spacing: 0.04em; text-transform: uppercase; }
-.credential-card h4 { max-width: 38ch; margin: 8px 0 0; color: var(--page-text); font-size: clamp(1rem, 1.3vw, 1.15rem); font-weight: 500; line-height: 1.5; text-wrap: pretty; overflow-wrap: anywhere; }
+.credential-category { color: var(--page-muted); font: 400 0.72rem/1.6 'Roboto', Arial, sans-serif; }
+.credential-card h4 { margin: 5px 0 0; color: var(--page-text); font-size: 1.08rem; font-weight: 400; line-height: 1.5; text-wrap: pretty; overflow-wrap: anywhere; }
 .credential-meta { margin: 8px 0 0; color: var(--page-muted); font-size: 0.76rem; line-height: 1.6; }
-.credential-card button { display: inline-flex; align-self: center; align-items: center; gap: 12px; min-height: 42px; padding: 8px 5px 8px 12px; border: 0; color: var(--page-accent); background: transparent; font: 500 0.75rem 'Roboto', sans-serif; cursor: pointer; }
+.credential-description { margin: 8px 0 0; color: var(--page-muted); font-size: 0.78rem; line-height: 1.7; }
+.credential-group--qualification .credential-card { min-height: 162px; margin-bottom: 14px; padding: 25px; border: 1px solid var(--page-line); border-radius: 15px; background: rgba(187, 224, 215, 0.035); }
+.credential-group--qualification .credential-card h4 { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.015em; }
+.credential-group--learning .credential-card:first-of-type { padding-top: 6px; }
+.credential-group--learning .credential-card:last-child { border-bottom: 0; padding-bottom: 0; }
+.credential-grid.is-filtered .credential-group--qualification { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
+.credential-grid.is-filtered .credential-group--qualification .credential-group-heading { grid-column: 1 / -1; }
+.credential-grid.is-filtered .credential-group--learning { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 26px; }
+.credential-grid.is-filtered .credential-group--learning .credential-group-heading { grid-column: 1 / -1; }
+.credential-grid.is-filtered .credential-group--learning .credential-card { padding: 23px 0; border-bottom: 1px solid var(--page-line); }
+.credential-card button { display: inline-flex; align-items: center; gap: 12px; min-height: 42px; margin-top: 8px; padding: 8px 0; border: 0; color: var(--page-accent); background: transparent; font: 500 0.75rem 'Roboto', sans-serif; cursor: pointer; }
 .credential-card button i { rotate: 45deg; font-size: 0.7rem; transition: translate 250ms ease; }
 .credential-card button:hover i { translate: 2px -2px; }
 .credential-empty-note { grid-column: 1 / -1; padding: 28px 0; color: var(--page-muted); font-size: 0.85rem; line-height: 1.8; }
 @keyframes credentialArrive { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 .credential-card.is-entering { animation: credentialArrive 350ms var(--page-ease) backwards; animation-delay: var(--card-delay, 0ms); }
-#credential-dialog { position: fixed; inset: 0; width: min(760px, calc(100% - 40px)); max-height: calc(100dvh - 40px); margin: auto; padding: 0; border: 1px solid var(--page-line); border-radius: 16px; background: var(--page-surface); color: var(--page-text); box-shadow: 0 30px 100px rgba(0,0,0,0.4); font-family: 'Roboto', sans-serif; }
-#credential-dialog[open] { animation: credentialArrive 300ms var(--page-ease) both; }
+#credential-dialog { position: fixed; inset: 0; width: min(1440px, calc(100vw - 32px)); max-width: none; height: min(900px, calc(100dvh - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 0; overflow: hidden; border: 1px solid var(--page-line); border-radius: 16px; background: var(--page-surface); color: var(--page-text); box-shadow: 0 30px 100px rgba(0,0,0,0.4); font-family: 'Roboto', sans-serif; }
+#credential-dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); animation: credentialArrive 300ms var(--page-ease) both; }
 #credential-dialog::backdrop { background: rgba(3,12,15,0.8); backdrop-filter: blur(8px); }
-.credential-dialog-header { display: flex; align-items: center; justify-content: space-between; padding: 16px 26px; border-bottom: 1px solid var(--page-line); }
+.credential-dialog-header { display: flex; align-items: center; justify-content: space-between; padding: 10px 20px; border-bottom: 1px solid var(--page-line); }
 #credential-dialog-close { width: 36px; height: 36px; border: 1px solid var(--page-line); border-radius: 8px; background: var(--page-input); color: var(--page-text); cursor: pointer; }
-.credential-dialog-content { padding: 28px; }
-#credential-dialog-title { margin: 12px 0; color: var(--page-text); font: 400 clamp(1.5rem, 4vw, 2rem)/1.3 'Share Tech Mono', monospace; overflow-wrap: anywhere; }
+.credential-dialog-content { display: grid; grid-template-columns: minmax(220px, 280px) minmax(0, 1fr); min-height: 0; min-width: 0; }
+.credential-dialog-info { min-height: 0; min-width: 0; padding: 24px; overflow-y: auto; border-right: 1px solid var(--page-line); }
+#credential-dialog-title { margin: 12px 0; color: var(--page-text); font: 700 clamp(1.2rem, 2vw, 1.6rem)/1.35 'Roboto', Arial, sans-serif; overflow-wrap: anywhere; }
 #credential-dialog-issuer, #credential-dialog-description { color: var(--page-muted); font-size: 0.88rem; line-height: 1.8; }
 #credential-dialog-meta { display: flex; flex-wrap: wrap; gap: 20px; margin: 22px 0; }
 #credential-dialog-meta dt { margin-bottom: 5px; color: var(--page-muted); font-size: 0.65rem; }#credential-dialog-meta dd { margin: 0; font-size: 0.8rem; overflow-wrap: anywhere; }
-#credential-document { margin-top: 24px; }#credential-document img { display: block; width: 100%; height: auto; border-radius: 7px; }#credential-document iframe { width: 100%; height: 440px; border: 1px solid var(--page-line); border-radius: 7px; background: white; }
+#credential-document { display: grid; grid-template-rows: minmax(0, 1fr); place-items: center; min-height: 0; min-width: 0; padding: 20px; overflow: hidden; background: var(--page-input); }
+#credential-document img { display: block; width: 100%; height: 100%; min-height: 0; min-width: 0; object-fit: contain; }
+#credential-document iframe { width: 100%; height: 100%; min-height: 0; border: 1px solid var(--page-line); border-radius: 7px; background: white; }
+.credential-privacy-note { margin: 12px 0 0; color: var(--page-muted); font-size: 0.75rem; line-height: 1.7; }
 #credential-file-link { display: inline-flex; align-items: center; gap: 14px; margin-top: 18px; color: var(--page-accent); font-size: 0.8rem; text-decoration: none; }
 #credential-file-link[hidden] { display: none; }
 #credential-dialog [hidden] { display: none !important; }
@@ -264,16 +292,26 @@ body.light-mode .credential-filters button[aria-pressed="true"] { color: #fff; b
   #nav-links { gap: 17px; }#nav-links a { font-size: 0.67rem; letter-spacing: 0.025em; }
   #site-nav .logo-circle { width: 38px; height: 38px; }#site-nav .logo-rectangle { width: 90px; }
 }
-@media (max-width: 950px) { .credential-grid { gap: 36px; } }
 @media (max-width: 800px) {
   .credential-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .credential-group--qualification .credential-card { min-height: 0; }
+  .credential-grid.is-filtered .credential-group--learning { grid-template-columns: minmax(0, 1fr); }
+  .credential-dialog-content { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .credential-dialog-info { max-height: 30dvh; padding: 18px 20px; border-right: 0; border-bottom: 1px solid var(--page-line); }
+  #credential-dialog-meta { margin: 12px 0; }
+  #credential-document { padding: 12px; }
   #home .float-design { top: -13%; right: -24px; }#home .float-code { bottom: -8%; left: -24px; }
   #home .hero-portrait { margin-top: 24px; margin-bottom: 12px; }
 }
 @media (max-width: 480px) {
-  .credential-grid { gap: 30px; }.credential-card { min-height: 132px; gap: 12px; padding: 22px 0; }.credential-card h4 { font-size: 1rem; }.credential-card button { gap: 8px; font-size: 0.7rem; }.credential-filters button { padding: 8px 10px; font-size: 0.72rem; }
+  .credential-grid { gap: 30px; }.credential-card { gap: 14px; padding: 22px 0; }.credential-card h4 { font-size: 1rem; }.credential-card button { gap: 8px; font-size: 0.7rem; }.credential-filters button { padding: 8px 11px; font-size: 0.75rem; }
+  .credential-filters { gap: 3px; }
+  .credential-group--qualification .credential-card { padding: 20px; }
+  .credential-group--qualification .credential-card h4 { font-size: 1.08rem; }
+  .credential-grid.is-filtered .credential-group--qualification { grid-template-columns: minmax(0, 1fr); }
   .cover-caption { top: 16px; right: 18px; left: 18px; font-size: 0.52rem; }.cover-caption > i { font-size: 1rem; }.cover-platform { right: 18px; bottom: 11px; font-size: 0.47rem; }.browser-toolbar { height: 19px; }#portfolio .browser-preview .portfolio-image { height: calc(100% - 19px); }.media-cover-copy { gap: 10px; }.media-cover-copy strong { font-size: 1.1rem; }
-  .credential-dialog-content { padding: 22px; }.credential-dialog-header { padding: 12px 20px; }
+  #credential-dialog { width: calc(100vw - 16px); height: calc(100dvh - 16px); max-height: calc(100dvh - 16px); border-radius: 10px; }
+  .credential-dialog-header { padding: 8px 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   #credentials, body.light-mode #credentials, #credential-dialog[open], #credentials *, #credentials *::before, #credentials *::after, #credential-dialog * { animation: none !important; transition: none !important; }
@@ -382,6 +420,15 @@ body.light-mode .project-filters button[aria-pressed="true"] { color: #fff; back
   :is(#skills, #portfolio, #credentials, #contact) > .section-heading-with-controls { gap: 18px; margin-bottom: 26px; padding-bottom: 18px; }
   .project-filters { gap: 6px; }
   .project-filters button { padding: 8px 9px; gap: 6px; font-size: 0.68rem; }
+}
+
+/* Keep this section compact at every viewport size, including filtered views. */
+#credentials { padding-block: 40px; }
+@media (max-width: 800px) {
+  #credentials { padding-block: 32px; }
+}
+@media (max-width: 480px) {
+  #credentials { padding-block: 28px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
